@@ -1,0 +1,6 @@
+# Minimal isolated sandbox image for code execution
+FROM node:18-alpine
+RUN addgroup -S sandbox && adduser -S sandbox -G sandbox
+USER sandbox
+WORKDIR /code
+# No network, memory-limited, read-only code mount at runtime
